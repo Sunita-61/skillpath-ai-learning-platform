@@ -1,0 +1,19 @@
+flowchart TD
+    A["NestJS RecommendationsService\nLoads Published Courses, Enrollments,\nReviews, Passed Quizzes, User Skills & Target Career"] --> B["FastAPI AI Microservice (Port 8000)"]
+
+    B --> C["Content-Based Engine\nWeighted TF-IDF (1-2 ngrams)\n+ Cosine Similarity"]
+    B --> D["Collaborative Filtering\nPandas User-Item Matrix\n+ User-User Cosine Similarity"]
+    B --> E["Career Skill-Gap Optimizer\nCORE (2x) / RECOMMENDED (1x)\nCoverage + Semantic TF-IDF"]
+    B --> F["Popularity & Quality Prior\nAvg Rating + log1p(Enrollments)"]
+
+    C --> G["Candidate-Space Normalization\n(Mask Already-Enrolled Courses)"]
+    D --> G
+    E --> G
+    F --> G
+
+    G --> H{"Warm-Start\nNeighbors?"}
+    H -->|"Yes"| I["Hybrid Warm-Start\n0.40 Content + 0.35 Collab\n+ 0.15 SkillGap + 0.10 Pop"]
+    H -->|"No (Cold-Start)"| J["Hybrid Cold-Start\n0.50 Content + 0.30 SkillGap\n+ 0.20 Pop"]
+
+    I --> K["Ranked Top-N Courses\nMatch Score + Breakdown + Explainable Reasons"]
+    J --> K

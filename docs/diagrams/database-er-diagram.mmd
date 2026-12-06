@@ -1,0 +1,132 @@
+erDiagram
+    User {
+        string id PK
+        string email UK
+        string passwordHash
+        string name
+        enum role
+        string targetCareerId FK
+    }
+    CareerPath {
+        string id PK
+        string title UK
+        string slug UK
+        string demandLevel
+    }
+    Skill {
+        string id PK
+        string name UK
+        string category
+    }
+    UserSkill {
+        string id PK
+        string userId FK
+        string skillId FK
+        int proficiency
+        string source
+    }
+    CareerSkill {
+        string id PK
+        string careerPathId FK
+        string skillId FK
+        int requiredLevel
+        string importance
+    }
+    Course {
+        string id PK
+        string title
+        string slug UK
+        string category
+        enum level
+        enum status
+        string instructorId FK
+    }
+    CourseSkill {
+        string id PK
+        string courseId FK
+        string skillId FK
+        int weight
+    }
+    Module {
+        string id PK
+        string courseId FK
+        string title
+        int order
+    }
+    Lesson {
+        string id PK
+        string moduleId FK
+        string title
+        enum type
+        int durationMin
+        int order
+    }
+    Enrollment {
+        string id PK
+        string userId FK
+        string courseId FK
+        float progressPercent
+        datetime completedAt
+    }
+    LessonProgress {
+        string id PK
+        string userId FK
+        string lessonId FK
+        boolean completed
+    }
+    Quiz {
+        string id PK
+        string courseId FK
+        string title
+        int passingScore
+    }
+    QuizQuestion {
+        string id PK
+        string quizId FK
+        string question
+        int correctIndex
+    }
+    QuizAttempt {
+        string id PK
+        string userId FK
+        string quizId FK
+        float score
+        boolean passed
+    }
+    Certificate {
+        string id PK
+        string userId FK
+        string courseId FK
+        string certificateCode UK
+    }
+    Review {
+        string id PK
+        string userId FK
+        string courseId FK
+        int rating
+    }
+
+    User }o--o| CareerPath : targets
+    User ||--o{ UserSkill : has
+    User ||--o{ Course : instructs
+    User ||--o{ Enrollment : enrolls
+    User ||--o{ LessonProgress : tracks
+    User ||--o{ QuizAttempt : submits
+    User ||--o{ Certificate : earns
+    User ||--o{ Review : writes
+
+    CareerPath ||--o{ CareerSkill : requires
+    Skill ||--o{ UserSkill : mapped
+    Skill ||--o{ CareerSkill : mapped
+    Skill ||--o{ CourseSkill : mapped
+
+    Course ||--o{ CourseSkill : teaches
+    Course ||--o{ Module : contains
+    Module ||--o{ Lesson : contains
+    Lesson ||--o{ LessonProgress : trackedBy
+    Course ||--o{ Quiz : assesses
+    Quiz ||--o{ QuizQuestion : includes
+    Quiz ||--o{ QuizAttempt : attemptedBy
+    Course ||--o{ Enrollment : has
+    Course ||--o{ Certificate : awards
+    Course ||--o{ Review : receives

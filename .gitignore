@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.next/
+out/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs & Coverage
+*.log
+npm-debug.log*
+coverage/
+.nyc_output/
+
+# Playwright test artifacts
+test-results/
+playwright-report/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

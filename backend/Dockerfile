@@ -1,0 +1,18 @@
+FROM node:22-alpine
+
+WORKDIR /app
+
+RUN apk add --no-cache openssl
+
+COPY package*.json ./
+COPY prisma ./prisma/
+
+RUN npm install
+RUN npx prisma generate
+
+COPY . .
+RUN npm run build
+
+EXPOSE 4000
+
+CMD ["sh", "-c", "npx prisma db push && npm run seed && node dist/main"]

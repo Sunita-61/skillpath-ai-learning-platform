@@ -1,0 +1,25 @@
+flowchart LR
+    subgraph Client["Presentation Tier (Browser)"]
+        U["Student / Instructor / Admin"]
+    end
+
+    subgraph Frontend["Frontend Tier — Next.js 15 (Port 3000)"]
+        FE["Next.js App Router\nReact 19 • TypeScript • Tailwind CSS\nAxios JWT Client • Recharts • Lucide"]
+    end
+
+    subgraph Backend["Application Tier — NestJS 11 (Port 4000)"]
+        API["REST API (/api) + Swagger (/api/docs)\nAuth/JWT • RBAC Guards • ValidationPipe\nAllExceptionsFilter • PDFKit Certificates"]
+    end
+
+    subgraph Data["Data Tier (Port 5433 host / 5432 container)"]
+        DB[("PostgreSQL 16\nPrisma ORM v6.19.3\n16 Relational Models")]
+    end
+
+    subgraph AI["AI Recommendation Tier — FastAPI (Port 8000)"]
+        ML["Python FastAPI + OpenAPI (/docs)\nPandas • NumPy • Scikit-Learn\nTF-IDF • Cosine Similarity • CF • Hybrid"]
+    end
+
+    U -->|"HTTPS / HTTP"| FE
+    FE -->|"REST JSON + Bearer JWT"| API
+    API -->|"Prisma Client SQL"| DB
+    API -->|"HTTP JSON (5s timeout + fallback)"| ML

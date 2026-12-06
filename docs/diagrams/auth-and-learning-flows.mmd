@@ -1,0 +1,31 @@
+sequenceDiagram
+    actor Student
+    participant FE as Next.js Frontend
+    participant BE as NestJS Backend
+    participant DB as PostgreSQL (Prisma)
+    participant AI as FastAPI AI Service
+
+    Student->>FE: Login (Email + Password)
+    FE->>BE: POST /api/auth/login
+    BE->>DB: Lookup User + bcrypt.compare()
+    DB-->>BE: User Record + Role
+    BE-->>FE: JWT Bearer Token + Sanitized User
+
+    Student->>FE: Enroll & Complete Lessons
+    FE->>BE: POST /api/enrollments/:courseId/lessons/:lessonId/toggle
+    BE->>DB: Upsert LessonProgress + Recalculate %
+    DB-->>BE: Updated Progress (100%)
+
+    Student->>FE: Submit Course Quiz
+    FE->>BE: POST /api/quizzes/:quizId/submit
+    BE->>DB: Grade Server-Side + Save QuizAttempt
+    BE->>DB: Auto-Upgrade UserSkills + Issue Certificate (CSPRNG Code)
+    DB-->>BE: Certificate + Graded Explanations
+    BE-->>FE: Pass Banner + Downloadable PDFKit Certificate
+
+    Student->>FE: Open Career Skill-Gap Analyzer
+    FE->>BE: GET /api/careers/skill-gap
+    BE->>DB: Compare UserSkills vs CareerSkills
+    BE->>AI: POST /recommend/skill-gap
+    AI-->>BE: Ranked Gap-Closing Courses
+    BE-->>FE: Readiness % + Radar/Bar Data + AI Roadmap
